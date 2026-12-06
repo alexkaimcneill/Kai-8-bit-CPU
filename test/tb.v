@@ -39,6 +39,7 @@ module tb ();
       ui_in = {3'b100, address};
       @(negedge clk);
       ui_in = value;
+      @(posedge clk);
     end
   endtask
 
@@ -63,8 +64,9 @@ module tb ();
     #20 rst_n = 1;
     for (i = 0; i < 10; i = i + 1)
       write_external_byte(i, program_data[i]);
+    @(negedge clk);
+    ui_in = 0;
 
-    @(posedge clk);
     @(posedge clk);
     #1;
     if (uo_out !== 8'd6)
