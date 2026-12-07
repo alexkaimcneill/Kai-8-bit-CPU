@@ -27,8 +27,7 @@ module tb ();
   wire VGND = 1'b0;
 `endif
 
-`ifndef COCOTB_SIM
-`ifndef GL_TEST
+`ifdef STANDALONE_TB
   reg [7:0] program_data [0:9];
   integer i;
 
@@ -86,7 +85,6 @@ module tb ();
     $finish;
   end
   always #5 clk = ~clk;
-`endif
 `endif
 
 
