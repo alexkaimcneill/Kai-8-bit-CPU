@@ -28,6 +28,7 @@ module tb ();
 `endif
 
 `ifndef COCOTB_SIM
+`ifndef GL_TEST
   reg [7:0] program_data [0:9];
   integer i;
 
@@ -85,6 +86,7 @@ module tb ();
     $finish;
   end
   always #5 clk = ~clk;
+`endif
 `endif
 
 

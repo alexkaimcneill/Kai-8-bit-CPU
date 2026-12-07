@@ -9,7 +9,8 @@ async def load_memory(dut, data):
     dut._log.info("Loading memory")
 
     for i in range(len(data)):
-        await FallingEdge(dut.clk)
+        if i:
+            await FallingEdge(dut.clk)
         dut.ui_in.value = 0x80 | i
         await RisingEdge(dut.clk)
         await Timer(1, unit="ns")

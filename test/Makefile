@@ -34,7 +34,6 @@ endif
 
 # Allow sharing configuration between design and testbench via `include`:
 COMPILE_ARGS 		+= -I$(SRC_DIR)
-COMPILE_ARGS		+= -DCOCOTB_SIM=1
 
 # Include the testbench sources:
 VERILOG_SOURCES += $(PWD)/tb.v
