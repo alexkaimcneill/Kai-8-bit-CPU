@@ -8,7 +8,11 @@ module tb ();
 
   // Dump the signals to a FST file. You can view it with gtkwave or surfer.
   initial begin
+`ifdef COCOTB_TEST
     $dumpfile("tb.fst");
+`else
+    $dumpfile("tb.vcd");
+`endif
     $dumpvars(0, tb);
     #1;
   end
@@ -27,7 +31,7 @@ module tb ();
   wire VGND = 1'b0;
 `endif
 
-`ifdef STANDALONE_TB
+`ifndef COCOTB_TEST
   reg [7:0] program_data [0:9];
   integer i;
 

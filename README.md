@@ -2,7 +2,7 @@
 
 # Tiny Tapeout Verilog Project Template
 
-- [Read the documentation for project](docs/info.md)
+- [Read the project webpage](https://alexkaimcneill.github.io/Kai-8-bit-CPU/)
 
 ## What is Tiny Tapeout?
 
