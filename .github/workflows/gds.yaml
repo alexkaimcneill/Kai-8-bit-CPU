@@ -37,11 +37,63 @@ jobs:
       - name: GL test
         uses: TinyTapeout/tt-gds-action/gl_test@ttgf26c
 
-  viewer:
+  pages:
     needs: gds
     runs-on: ubuntu-24.04
+    if: github.ref == 'refs/heads/main'
     permissions:
-      pages: write      # to deploy to Pages
-      id-token: write   # to verify the deployment originates from an appropriate source
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: true
     steps:
-      - uses: TinyTapeout/tt-gds-action/viewer@ttgf26c
+      - name: Checkout repo
+        uses: actions/checkout@v6
+
+      - name: Download GDS submission
+        uses: actions/download-artifact@v7
+        with:
+          name: tt_submission
+
+      - name: Download GDS render
+        uses: actions/download-artifact@v7
+        with:
+          name: gds_render
+          path: site
+
+      - name: Prepare Markdown site
+        run: |
+          cp tt_submission/*.oas site/tinytapeout.oas
+          cp tt_submission/*.gds site/tinytapeout.gds
+          cp docs/*.png site/
+          {
+            printf '%s\n' '---' 'layout: default' 'title: Kai 8-bit CPU' '---'
+            cat docs/info.md
+          } > site/index.md
+          cat > site/_config.yml <<'EOF'
+          title: Kai 8-bit CPU
+          theme: minima
+          url: https://alexkaimcneill.github.io
+          baseurl: /Kai-8-bit-CPU
+          markdown: kramdown
+          EOF
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build site
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./site
+          destination: ./_site
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

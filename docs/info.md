@@ -47,5 +47,5 @@ The following code (in test.py) uses the function load_memory(dut, data) to load
 # Chip Layout
 The chip is a uses a 1x2 tile space (roughy 329 µm × 325 µm) in the GF180MCU process.
 ![alt text](image.png)
-[3D Layout View](https://gds-viewer.tinytapeout.com/?pdk=gf180mcuD&model=https%3A%2F%2Falexkaimcneill.github.io%2FKai-8-bit-CPU%2F%2Ftinytapeout.oas)
+[3D Layout View](https://gds-viewer.tinytapeout.com/?pdk=gf180mcuD&model=https%3A%2F%2Falexkaimcneill.github.io%2FKai-8-bit-CPU%2Ftinytapeout.oas)
 
